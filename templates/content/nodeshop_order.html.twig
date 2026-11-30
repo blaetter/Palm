@@ -17,7 +17,7 @@
 #}
 <div{{ attributes.addClass('order') }}>
   <h2>{{ label }}</h2>
-  <p>{{ 'ordered on'|t }} {{ created|format_date('short') }} | {{ 'order id'|t }} {{ order_id }} </p>
+  <p>{{ 'ordered on'|t }} {{ created|format_date('short') }} | {{ 'Order number'|t }} {{ order_reference }}</p>
   <div class="grid nodeshop_order_items">
     <div class="grid__item one-third">
         <h3>{{ 'billing address'|t }}</h3>

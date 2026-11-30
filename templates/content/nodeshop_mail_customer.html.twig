@@ -20,6 +20,7 @@
 </p>
 <p>{% trans %}thanks for your order at {{ shopname }}. {% endtrans %}</p>
 <p>{% trans %}In this mail you'll find your order details. {% endtrans %}</p>
+<p><strong>{{ 'Order number'|t }}:</strong> {{ order.getOrderReference }}</p>
 
 <p>
   <strong>{{ 'billing address' | t }}:</strong><br />
