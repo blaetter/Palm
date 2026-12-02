@@ -1688,6 +1688,11 @@ function palm_form_alter(&$form, FormStateInterface $form_state, $form_id) {
         $form['actions']['preview']['#weight'] = -10;
     }
 
+    // Withdrawal of a contract (NodeShop), second step
+    if ('nodeshop_withdrawal_form' == $form_id && isset($form['actions']['back'])) {
+        $form['actions']['back']['#attributes']['class'][] = 'button--reversed';
+    }
+
     // Search page: the field and button get the classes of palm:search-form.
     if ('search_form' == $form_id) {
         $form['basic']['#attributes']['class'] = ['palm-search-form'];

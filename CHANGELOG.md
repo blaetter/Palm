@@ -7,6 +7,7 @@ Sections per version: Features, Security, Bugs, Removed, Maintenance (omit empty
 ## Unreleased
 
 ### Features
+- NodeShop: the button "Change details" in the second step of the withdrawal form is a secondary button (`button--reversed`)
 - Footer: the withdrawal button is shown only to users who may open the form (an internal path needs an existing page and access to it), so the permission of the form controls both
 - Footer: a second button next to the cancellation button for the withdrawal function of NodeShop, with its own url and title in the theme settings (`palm_footer_withdrawal_button_link`, `palm_footer_withdrawal_button_link_title`); without both it is not shown
 - NodeShop: the title of the withdrawal pages (`nodeshop_withdrawal.form`, `nodeshop_withdrawal.received`) has the style of the page title in the hero (`heading--pagecategory`), like the contact form; the site places the title block there (visibility by path)
