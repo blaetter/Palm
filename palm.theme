@@ -4,6 +4,7 @@ use Drupal\block\Entity\Block;
 use Drupal\Component\Utility\Html;
 use Drupal\Component\Utility\Xss;
 use Drupal\node\Entity\Node;
+use Drupal\Core\Cache\CacheableMetadata;
 use Drupal\Core\Field\EntityReferenceFieldItemList;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Render\Element;
@@ -787,13 +788,36 @@ function palm_preprocess_page(&$variables) {
         $variables['page']['cancel_link_title'] = $cancel_link_title;
     }
 
-    // add withdrawal button link and title, only if both exist
+    // add withdrawal button link and title, only if both exist and the user
+    // may open the form
     $withdrawal_link_url = theme_get_setting('palm_footer_withdrawal_button_link');
     $withdrawal_link_title = theme_get_setting('palm_footer_withdrawal_button_link_title');
-    if (!empty($withdrawal_link_url) && !empty($withdrawal_link_title)) {
+    if (!empty($withdrawal_link_url) && !empty($withdrawal_link_title) && palm_link_accessible($withdrawal_link_url, $variables)) {
         $variables['page']['withdrawal_link_url'] = $withdrawal_link_url;
         $variables['page']['withdrawal_link_title'] = $withdrawal_link_title;
     }
+}
+
+/**
+ * Returns whether the current user may open a link of the theme settings.
+ *
+ * Internal paths need an existing page and access to it, other links are
+ * always accessible. The result is added to the cacheability of the variables.
+ */
+function palm_link_accessible(string $link, array &$variables): bool
+{
+    if (!str_starts_with($link, '/') || str_starts_with($link, '//')) {
+        return true;
+    }
+    $url = Url::fromUserInput($link);
+    if (!$url->isRouted()) {
+        return false;
+    }
+    $access = $url->access(null, true);
+    CacheableMetadata::createFromRenderArray($variables)
+        ->addCacheableDependency($access)
+        ->applyTo($variables);
+    return $access->isAllowed();
 }
 
 /**

@@ -71,7 +71,7 @@ function palm_form_system_theme_settings_alter(
     $form['palm_footer_settings']['palm_footer_withdrawal_button_link'] = [
       '#type'           => 'textfield',
       '#title'          => t('URL for the withdrawal button link'),
-      '#description'    => t('Please provide the url of the withdrawal form. Without url or title the button is not shown.'),
+      '#description'    => t('Please provide the url of the withdrawal form. Without url or title the button is not shown, nor to users without access to the form.'),
       '#default_value'  => theme_get_setting('palm_footer_withdrawal_button_link'),
     ];
     $form['palm_footer_settings']['palm_footer_withdrawal_button_link_title'] = [

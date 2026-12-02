@@ -38,8 +38,8 @@ msgstr "Beschriftung des Kündigungs-Buttons im Seitenfuß."
 msgid "URL for the withdrawal button link"
 msgstr "URL für den Widerrufs-Button"
 
-msgid "Please provide the url of the withdrawal form. Without url or title the button is not shown."
-msgstr "Adresse des Widerrufsformulars. Ohne Adresse oder Beschriftung wird der Button nicht angezeigt."
+msgid "Please provide the url of the withdrawal form. Without url or title the button is not shown, nor to users without access to the form."
+msgstr "Adresse des Widerrufsformulars. Ohne Adresse oder Beschriftung wird der Button nicht angezeigt, ebenso wenig Benutzern ohne Zugriff auf das Formular."
 
 msgid "title for withdrawal button link"
 msgstr "Beschriftung des Widerrufs-Buttons"
