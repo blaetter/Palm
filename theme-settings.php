@@ -68,6 +68,18 @@ function palm_form_system_theme_settings_alter(
       '#description'    => t('Please provide a title for the cancellation button in the footer.'),
       '#default_value'  => theme_get_setting('palm_footer_cancellation_button_link_title'),
     ];
+    $form['palm_footer_settings']['palm_footer_withdrawal_button_link'] = [
+      '#type'           => 'textfield',
+      '#title'          => t('URL for the withdrawal button link'),
+      '#description'    => t('Please provide the url of the withdrawal form. Without url or title the button is not shown.'),
+      '#default_value'  => theme_get_setting('palm_footer_withdrawal_button_link'),
+    ];
+    $form['palm_footer_settings']['palm_footer_withdrawal_button_link_title'] = [
+      '#type'           => 'textfield',
+      '#title'          => t('title for withdrawal button link'),
+      '#description'    => t('Please provide a title for the withdrawal button in the footer.'),
+      '#default_value'  => theme_get_setting('palm_footer_withdrawal_button_link_title'),
+    ];
 
     $form['palm_promo_settings'] = [
       '#type'   => 'details',

@@ -215,6 +215,8 @@ function palm_preprocess_page_title(&$variables) {
         'nodeshop.processOrder',
         'nodeshop.removeBonus',
         'nodeshop.showCart',
+        'nodeshop_withdrawal.form',
+        'nodeshop_withdrawal.received',
         'search.help_node_search',
         'search.help_blaetter_suche',
         'search.view',
@@ -783,6 +785,14 @@ function palm_preprocess_page(&$variables) {
     $cancel_link_title = theme_get_setting('palm_footer_cancellation_button_link_title');
     if (!empty($cancel_link_title)) {
         $variables['page']['cancel_link_title'] = $cancel_link_title;
+    }
+
+    // add withdrawal button link and title, only if both exist
+    $withdrawal_link_url = theme_get_setting('palm_footer_withdrawal_button_link');
+    $withdrawal_link_title = theme_get_setting('palm_footer_withdrawal_button_link_title');
+    if (!empty($withdrawal_link_url) && !empty($withdrawal_link_title)) {
+        $variables['page']['withdrawal_link_url'] = $withdrawal_link_url;
+        $variables['page']['withdrawal_link_title'] = $withdrawal_link_title;
     }
 }
 

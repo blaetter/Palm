@@ -25,7 +25,14 @@
     {% if footer %}
         {{ footer }}
     {% endif %}
-    {% if cancel_link_url %}
-      <p>{{ include('palm:button', { label: cancel_link_title, url: cancel_link_url }, with_context = false) }}</p>
+    {% if withdrawal_link_url or cancel_link_url %}
+      <p>
+        {% if withdrawal_link_url %}
+          {{ include('palm:button', { label: withdrawal_link_title, url: withdrawal_link_url }, with_context = false) }}
+        {% endif %}
+        {% if cancel_link_url %}
+          {{ include('palm:button', { label: cancel_link_title, url: cancel_link_url }, with_context = false) }}
+        {% endif %}
+      </p>
     {% endif %}
 </footer>

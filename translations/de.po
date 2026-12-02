@@ -35,6 +35,18 @@ msgstr "Beschriftung des Kündigungs-Buttons"
 msgid "Please provide a title for the cancellation button in the footer."
 msgstr "Beschriftung des Kündigungs-Buttons im Seitenfuß."
 
+msgid "URL for the withdrawal button link"
+msgstr "URL für den Widerrufs-Button"
+
+msgid "Please provide the url of the withdrawal form. Without url or title the button is not shown."
+msgstr "Adresse des Widerrufsformulars. Ohne Adresse oder Beschriftung wird der Button nicht angezeigt."
+
+msgid "title for withdrawal button link"
+msgstr "Beschriftung des Widerrufs-Buttons"
+
+msgid "Please provide a title for the withdrawal button in the footer."
+msgstr "Beschriftung des Widerrufs-Buttons im Seitenfuß."
+
 msgid "promo settings"
 msgstr "Werbung: Button und Banner"
 
