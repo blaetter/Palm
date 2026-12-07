@@ -34,6 +34,14 @@ blaetter-search:
     - core/drupal
     - core/once
     - palm/tokens
+# Cart of NodeShop: table on wide screens, a card per item on phones (css/cart.css), attached to its form.
+cart:
+  version: 1.x
+  css:
+    component:
+      css/cart.css: {}
+  dependencies:
+    - palm/tokens
 # Drupal's status messages in the colours of blaetter-design (instead of Classy's).
 messages:
   version: 1.x

@@ -19,6 +19,7 @@ The theme is in transition from a Patternlab based styleguide to single director
 | `css/drupal-layer.css` | CSS of core, Classy and modules in the layer `legacy` (generated) |
 | `css/messages.css` | Drupal's status messages (Classy markup) in the colours of blaetter-design |
 | `css/captcha.css` | ALTCHA widget (custom properties, label) and the CAPTCHA box of administrators |
+| `css/cart.css` | Cart of NodeShop: table on wide screens, a card per item on phones (only on the cart, `palm_form_alter()`; uses the classes and labels NodeShop gives the rows and cells) |
 | `templates/` | Drupal templates; they pass data to the components (`templates/form/` renders the form elements of all Drupal forms with the molecule `palm:form-item`, fieldsets with `palm:fieldset`, details with `palm:details`, the actions bar with `palm:form-actions` and their fields and buttons with the form atoms, `palm:button` and, for the remove button of the cart, `palm:icon-button`) |
 | `scripts/` | Build scripts (`build-drupal-layer.mjs`) and the colour check (`tokens-check.sh`) |
 | `tests/style-diff/` | Regression test for CSS changes |

@@ -1,0 +1,209 @@
+/**
+ * Cart of NodeShop (/warenkorb, form nodeshop_cart_form, only loaded there).
+ *
+ * NodeShop marks the rows of the items (.nodeshop-cart-item), their cells (__picture, __description, __price,
+ * __quantity, __subtotal), the labels of price and sum in the cells (__label) and the rows of the sums
+ * (.nodeshop-cart-sum); the total and the taxes are in the foot of the table.
+ *
+ * Above the phone breakpoint the items are a table: a fixed column for the picture (portrait and landscape pictures
+ * fit into 120 x 120, the image style delivers 240 x 240 for sharp pictures on high density screens), the rest for the
+ * description, amounts right-aligned without wrapping, the sum in bold. The head of the table and the labels in the
+ * cells are only read by screen readers. On phones every item is a card: the picture on the left, title and bonus on
+ * the right, below them a line with price, quantity and sum, labelled.
+ *
+ * In the layer components, so the rules win over the legacy styles of the cart in bundle/palm.css; they also undo the
+ * spacing of the legacy styles (padding of the cells, of the rows and of the first quantity field).
+ */
+@layer components {
+  /* Only read by screen readers; the legacy class visually-hidden can not be used for the labels, its declarations
+     are !important in the layer legacy and would win over this layer on phones. */
+  .nodeshop-cart-form thead th,
+  .nodeshop-cart-item__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .nodeshop-cart-item__picture img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 120px;
+    margin-inline: auto;
+  }
+
+  .nodeshop-cart-item__description h2 {
+    margin: 0 0 var(--palm-space-2xs);
+    hyphens: manual;
+  }
+
+  .nodeshop-cart-item__description h3 {
+    margin: var(--palm-space-xs) 0 var(--palm-space-2xs);
+    font-size: 1rem;
+  }
+
+  .nodeshop-cart-form .nodeshop_price {
+    white-space: nowrap;
+  }
+
+  .nodeshop-cart-item__subtotal {
+    font-weight: 700;
+  }
+
+  /* quantity and remove button side by side, the button is no longer placed absolutely */
+  .nodeshop-cart-item__quantity > .form-wrapper {
+    display: flex;
+    align-items: center;
+    gap: var(--palm-space-xs);
+    --palm-field-width: 4rem;
+  }
+
+  .nodeshop-cart-item__quantity .form-item {
+    flex: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nodeshop-cart-item__quantity .nodeshop_cart_remove_item {
+    position: static;
+  }
+
+  @media (min-width: 45.001rem) {
+    .nodeshop-cart-form tbody td {
+      padding: var(--palm-space-m) var(--palm-space-m) var(--palm-space-m) 0;
+      vertical-align: top;
+    }
+
+    .nodeshop-cart-form tbody td:last-child,
+    .nodeshop-cart-form tfoot td:last-child {
+      padding-right: 0;
+    }
+
+    .nodeshop-cart-item__picture {
+      box-sizing: content-box;
+      width: 7.5rem;
+      min-width: 7.5rem;
+    }
+
+    /* as narrow as their content, the description gets the rest */
+    .nodeshop-cart-item__price,
+    .nodeshop-cart-item__quantity,
+    .nodeshop-cart-item__subtotal {
+      width: 1%;
+    }
+
+    .nodeshop-cart-item__price,
+    .nodeshop-cart-item__subtotal,
+    .nodeshop-cart-sum td,
+    .nodeshop-cart-form tfoot td {
+      text-align: right;
+    }
+
+    .nodeshop-cart-sum td,
+    .nodeshop-cart-form tfoot td {
+      padding: var(--palm-space-xs) 0 var(--palm-space-xs) var(--palm-space-m);
+    }
+  }
+
+  @media (max-width: 45rem) {
+    .nodeshop-cart-form table,
+    .nodeshop-cart-form tbody,
+    .nodeshop-cart-form tfoot {
+      display: block;
+    }
+
+    .nodeshop-cart-form thead {
+      display: none;
+    }
+
+    .nodeshop-cart-item {
+      display: grid;
+      grid-template-columns: 64px auto 1fr auto;
+      grid-template-areas:
+        "picture description description description"
+        "price price quantity subtotal";
+      gap: var(--palm-space-s) var(--palm-space-m);
+      align-items: center;
+      margin: 0;
+      padding: var(--palm-space-l) 0;
+    }
+
+    .nodeshop-cart-item > td {
+      display: block;
+      padding: 0;
+    }
+
+    .nodeshop-cart-item__picture {
+      grid-area: picture;
+      align-self: start;
+    }
+
+    .nodeshop-cart-item__description {
+      grid-area: description;
+      align-self: start;
+    }
+
+    .nodeshop-cart-item__price {
+      grid-area: price;
+    }
+
+    .nodeshop-cart-item__quantity {
+      grid-area: quantity;
+    }
+
+    .nodeshop-cart-item__subtotal {
+      grid-area: subtotal;
+      text-align: right;
+    }
+
+    /* the labels stand small above the amounts */
+    .nodeshop-cart-item__label {
+      position: static;
+      display: block;
+      width: auto;
+      height: auto;
+      overflow: visible;
+      clip-path: none;
+      color: var(--palm-color-muted);
+      font-size: 0.875em;
+      font-weight: 400;
+    }
+
+    /* the sums below the items: label and amount on the right, the empty cells below picture and description are
+       left out */
+    .nodeshop-cart-sum,
+    .nodeshop-cart-form tfoot tr {
+      display: flex;
+      justify-content: flex-end;
+      gap: var(--palm-space-m);
+      margin: 0;
+      padding: var(--palm-space-xs) 0;
+    }
+
+    .nodeshop-cart-sum td,
+    .nodeshop-cart-form tfoot td {
+      display: block;
+      padding: 0;
+      text-align: right;
+    }
+
+    .nodeshop-cart-sum td:not(:last-child),
+    .nodeshop-cart-form tfoot td:not(:last-child) {
+      flex: 1;
+    }
+
+    .nodeshop-cart-sum td:last-child,
+    .nodeshop-cart-form tfoot td:last-child {
+      min-width: 6rem;
+    }
+
+    .nodeshop-cart-sum td:empty,
+    .nodeshop-cart-form tfoot td:empty {
+      display: none;
+    }
+  }
+}
