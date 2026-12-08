@@ -20,6 +20,7 @@ The theme is in transition from a Patternlab based styleguide to single director
 | `css/messages.css` | Drupal's status messages (Classy markup) in the colours of blaetter-design |
 | `css/captcha.css` | ALTCHA widget (custom properties, label) and the CAPTCHA box of administrators |
 | `css/cart.css` | Cart of NodeShop: table on wide screens, a card per item on phones (only on the cart, `palm_form_alter()`; uses the classes and labels NodeShop gives the rows and cells) |
+| `js/reading-progress.js` | Reading progress of an article in the red bar below the fixed header (`#scrollbar`), measured on the body field: 0 % while the text starts below the window, 100 % once its end is in view. Attached with the library `palm/reading-progress` in `palm_preprocess_node()` to articles the user may read in full (`data-reading-progress`); the look is `.scroll-indicator` of the legacy CSS |
 | `templates/` | Drupal templates; they pass data to the components (`templates/form/` renders the form elements of all Drupal forms with the molecule `palm:form-item`, fieldsets with `palm:fieldset`, details with `palm:details`, the actions bar with `palm:form-actions` and their fields and buttons with the form atoms, `palm:button` and, for the remove button of the cart, `palm:icon-button`) |
 | `scripts/` | Build scripts (`build-drupal-layer.mjs`) and the colour check (`tokens-check.sh`) |
 | `tests/style-diff/` | Regression test for CSS changes |

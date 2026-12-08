@@ -22,6 +22,15 @@ tokens:
     base:
       css/blaetter-tokens.css: {}
       css/tokens.css: {}
+# Reading progress of an article in the bar below the fixed header (js/reading-progress.js), attached in
+# palm_preprocess_node() to articles the user may read in full.
+reading-progress:
+  version: 1.x
+  js:
+    js/reading-progress.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
 # Search with Search API and facets, attached on /suche.
 blaetter-search:
   version: 1.x

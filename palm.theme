@@ -998,6 +998,19 @@ function palm_preprocess_node(&$variables)
         }
     }
 
+    // Reading progress below the fixed header (js/reading-progress.js), for
+    // articles the user may read in full. Closed ones only show a short teaser;
+    // NodeShop marks them with nodeshop-closed in its preprocess, which runs
+    // before the theme's.
+    if ('full' == $view_mode
+        && isset($node)
+        && 'story' == $node->getType()
+        && !in_array('nodeshop-closed', $variables['attributes']['class'] ?? [], true)
+    ) {
+        $variables['attributes']['data-reading-progress'] = '';
+        $variables['#attached']['library'][] = 'palm/reading-progress';
+    }
+
     // add social block for all full node views
     if ('full' == $view_mode && isset($node)) {
         $node_url = $node->toUrl()->setAbsolute()->toString();
