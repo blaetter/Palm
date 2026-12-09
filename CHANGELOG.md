@@ -1,10 +1,12 @@
 # Changelog Palm
 
-All notable changes to this theme, grouped by topic. New entries go into the "Unreleased" section at the top; on deployment it gets the date and the branch.
+All notable changes to this theme, grouped by topic. New entries go into the "Unreleased" section at the top; on every Live deploy it becomes a section with the date of the deploy.
 
 Sections per version: Features, Security, Bugs, Removed, Maintenance (omit empty sections).
 
 ## Unreleased
+
+## 2026-12-09 and earlier
 
 ### Features
 - Reading progress of articles (red bar below the fixed header) measured on the text instead of the whole page (`js/reading-progress.js`, library `palm/reading-progress`, attached in `palm_preprocess_node()` to full articles that are not closed, marked with `data-reading-progress`): 0 % while the text starts below the window, 100 % as soon as its end is in view. Before, author box, teasers and footer counted as well, so the bar stood at about 20 % (short texts) to 70 % at the end of the text, and it stopped at about 95 % at the end of the page when content loaded later; now a ResizeObserver recalculates it, scroll and resize use passive listeners with `requestAnimationFrame` instead of overwriting `window.onscroll`. The old script left `bundle/palm.js` (blaetter-theme); the bar is hidden from screen readers (`aria-hidden`)
