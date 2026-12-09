@@ -9,7 +9,6 @@ use Drupal\Core\Field\EntityReferenceFieldItemList;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Render\Element;
 use Drupal\Core\Render\Markup;
-use Drupal\Core\Site\Settings;
 use Drupal\Core\Template\Attribute;
 use Drupal\Core\StringTranslation\TranslatableMarkup as Translation;
 use Drupal\Core\Url;
@@ -521,21 +520,6 @@ function palm_theme_suggestions_taxonomy_term_alter(&$suggestions, $vars, $hook)
     $suggestions[] = 'taxonomy_term__teaser_autor';
   }
   $suggestions[] = 'taxonomy_term__' . $vars['elements']['#view_mode'];
-}
-
-/**
- * Implements hook_preprocess_html().
- *
- * Puts $settings['palm_title_prefix'] of settings.php in front of the title
- * of every page (e.g. 'LOKAL' or 'STAGE'), so the browser tab shows the
- * environment. Runs after metatag_preprocess_html(), which builds the title.
- * Without the setting (live) the title stays as it is.
- */
-function palm_preprocess_html(array &$variables): void {
-  $prefix = Settings::get('palm_title_prefix');
-  if (is_string($prefix) && $prefix !== '') {
-    $variables['head_title'] = ['palm_prefix' => $prefix] + ($variables['head_title'] ?? []);
-  }
 }
 
 /**

@@ -74,7 +74,7 @@ The ALTCHA widget of the captcha injects its own CSS outside of any layer, so it
       allowedMethods: ['GET']
       allowedOrigins: ['http://localhost:6006']
   ```
-- Optional, to tell the environments apart in the browser tab: `$settings['palm_title_prefix'] = 'LOKAL';` (or `'STAGE'`) in the `settings.php` of the environment puts that text in front of the title of every page ("LOKAL | Title | Blätter …", `palm_preprocess_html()`). Never set it on live.
+- Optional, to tell the environments apart in the browser tab: `$settings['palm_title_prefix'] = 'LOKAL';` (or `'STAGE'`) in the `settings.php` of the environment puts that text in front of the title of every page ("LOKAL | Title | Blätter …"), also in the admin theme; the hook is in the module blaetter_formatters (`TitlePrefixHooks`). Never set it on live.
 
 ## Docker environment
 
