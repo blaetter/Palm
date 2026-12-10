@@ -563,8 +563,10 @@ function palm_error_page_title(array &$variables, string $route_name): void {
     $block = reset($blocks);
     if ($block instanceof Block) {
         $block->getPlugin()->setTitle($title);
-        $variables['page']['content'] = [$block->id() => \Drupal::entityTypeManager()->getViewBuilder('block')->view($block)]
-            + ($variables['page']['content'] ?? []);
+        $build = \Drupal::entityTypeManager()->getViewBuilder('block')->view($block);
+        // Never cached, as in BlockPageVariant: otherwise every error page shows the title of the first one.
+        unset($build['#cache']['keys']);
+        $variables['page']['content'] = [$block->id() => $build] + ($variables['page']['content'] ?? []);
     }
 }
 
