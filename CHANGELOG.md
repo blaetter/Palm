@@ -6,13 +6,13 @@ Sections per version: Features, Security, Bugs, Removed, Maintenance (omit empty
 
 ## Unreleased
 
-### Bugs
-- Error pages (page not found, access denied) look the same under every address, with the title in the content as on www.blaetter.de/asdasdasd. Under addresses like /warenkorb/…, /autoren/… or /user/… they showed the big title of these sections instead.
-
 ## 2026-12-10
 
 ### Features
 - Environment in the browser tab: `$settings['palm_title_prefix']` of `settings.php` (e.g. `'LOKAL'`, `'STAGE'`) is put in front of the title of every page (`palm_preprocess_html()`, after Metatag built the title); without the setting, as on live, the title stays as it is
+
+### Bugs
+- Error pages (page not found, access denied) look the same under every address, with the title in the content as on www.blaetter.de/asdasdasd. Under addresses like /warenkorb/…, /autoren/… or /user/… they showed the big title of these sections instead.
 
 ### Removed
 - `palm_preprocess_html()` with the environment prefix of the title: moved to the module blaetter_formatters (`TitlePrefixHooks`), so it reaches the admin theme as well; `$settings['palm_title_prefix']` keeps its name and works as before
