@@ -58,6 +58,10 @@ Palm overrides templates of modules and uses components in them: the cookie bann
 
 The ALTCHA widget of the captcha injects its own CSS outside of any layer, so it wins over the theme. Palm does not override it but sets the custom properties the widget reads (`--altcha-color-base`, `--altcha-color-border`, `--altcha-border-radius`, `--altcha-max-width`, …) and styles its label in `css/captcha.css`. Administrators who skip the CAPTCHA see a box with links instead (`details.captcha-admin-links`), styled in the same file. The CAPTCHA module attaches no library to that box, so `css/captcha.css` is a global library of the theme.
 
+### Page title on error pages
+
+The page title is a block: in the hero on some paths (e.g. `/warenkorb/*`, `/autoren/*`, `/user/*`), in the content on all others, chosen by the paths in the visibility of the two blocks (configuration). Error pages (401, 403, 404) are shown under the requested path, so `palm_error_page_title()` always gives them the title block of the content and removes the one of the hero. Its visibility stays as it is.
+
 ## Requirements
 
 - The project blaetter.web with the local site on `https://web.blaetter` (MAMP).

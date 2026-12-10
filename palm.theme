@@ -523,6 +523,52 @@ function palm_theme_suggestions_taxonomy_term_alter(&$suggestions, $vars, $hook)
 }
 
 /**
+ * Gives error pages (401, 403, 404) the title in the content, whatever their path.
+ *
+ * The page title is a block in the hero on some paths (e.g. /warenkorb/*, /autoren/*) and a block in the content on
+ * all others, chosen by the paths in their visibility. Drupal shows an error page under the path that was requested,
+ * so an error under such a path got the big title in the hero. Error pages always get the title in the content.
+ */
+function palm_error_page_title(array &$variables, string $route_name): void {
+    if (!in_array($route_name, ['system.401', 'system.403', 'system.404', 'system.4xx'], TRUE)) {
+        return;
+    }
+    $title = NULL;
+    $hero = $variables['page']['hero'] ?? [];
+    foreach (Element::children($hero) as $key) {
+        if ('page_title_block' === ($hero[$key]['#plugin_id'] ?? NULL)) {
+            // Drupal passes the title of the page only to the title blocks it places itself (BlockPageVariant).
+            $plugin = ($hero[$key]['#block'] ?? NULL) instanceof Block ? $hero[$key]['#block']->getPlugin() : NULL;
+            $title = $plugin ? ($plugin->build()['#title'] ?? $title) : $title;
+            unset($variables['page']['hero'][$key]);
+        }
+    }
+    if (NULL === $title) {
+        return;
+    }
+    $content = $variables['page']['content'] ?? [];
+    foreach (Element::children($content) as $key) {
+        if ('page_title_block' === ($variables['page']['content'][$key]['#plugin_id'] ?? NULL)) {
+            // the content shows a title already
+            return;
+        }
+    }
+    // The title block of the content is hidden on these paths by its visibility, so it is built here without it.
+    $blocks = \Drupal::entityTypeManager()->getStorage('block')->loadByProperties([
+        'theme' => 'palm',
+        'region' => 'content',
+        'plugin' => 'page_title_block',
+        'status' => TRUE,
+    ]);
+    $block = reset($blocks);
+    if ($block instanceof Block) {
+        $block->getPlugin()->setTitle($title);
+        $variables['page']['content'] = [$block->id() => \Drupal::entityTypeManager()->getViewBuilder('block')->view($block)]
+            + ($variables['page']['content'] ?? []);
+    }
+}
+
+/**
  * Implememntation of hook_preprocess_page
  *
  * @param array $variables
@@ -540,6 +586,8 @@ function palm_preprocess_page(&$variables) {
         // No breadcrumb, like on the existing search page.
         unset($variables['page']['hero']['breadcrumbs']);
     }
+
+    palm_error_page_title($variables, (string) $route_name);
 
     // prepare promo-block-setting
     $variables['page']['promo_block'] = theme_get_setting('palm_promo_banner_state');

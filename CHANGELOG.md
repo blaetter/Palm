@@ -6,6 +6,9 @@ Sections per version: Features, Security, Bugs, Removed, Maintenance (omit empty
 
 ## Unreleased
 
+### Bugs
+- Error pages (page not found, access denied) look the same under every address, with the title in the content as on www.blaetter.de/asdasdasd. Under addresses like /warenkorb/…, /autoren/… or /user/… they showed the big title of these sections instead.
+
 ## 2026-12-10
 
 ### Features
