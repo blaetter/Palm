@@ -6,6 +6,8 @@ Sections per version: Features, Security, Bugs, Removed, Maintenance (omit empty
 
 ## Unreleased
 
+## 2026-12-10
+
 ### Features
 - Environment in the browser tab: `$settings['palm_title_prefix']` of `settings.php` (e.g. `'LOKAL'`, `'STAGE'`) is put in front of the title of every page (`palm_preprocess_html()`, after Metatag built the title); without the setting, as on live, the title stays as it is
 
