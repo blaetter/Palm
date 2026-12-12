@@ -10,7 +10,7 @@
     "style-diff": "node tests/style-diff/style-diff.mjs"
   },
   "devDependencies": {
-    "@storybook/server-webpack5": "^10.6.1",
+    "@storybook/server-webpack5": "^11.0.5",
     "playwright-core": "^1.63.0",
     "storybook": "^10.6.1"
   }
