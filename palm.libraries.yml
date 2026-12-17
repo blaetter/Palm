@@ -3,10 +3,12 @@ global-styling:
   version: 1.x
   css:
     base:
-      # Declares the cascade layer order, must come first.
-      css/layers.css: { weight: -100 }
+      # Declares the cascade layer order, must come before any stylesheet with a layer. No weight: Drupal 11.5
+      # ignores negative CSS weights. The base category of this library comes first anyway: all other layered
+      # CSS (palm.css, components, messages, captcha) is in later categories.
+      css/layers.css: {}
       # CSS of core, Classy and modules in the layer legacy, before palm.css (see palm.info.yml).
-      css/drupal-layer.css: { weight: -50 }
+      css/drupal-layer.css: {}
     theme:
       # Built by the blaetter-theme styleguide, in the layer legacy.
       bundle/palm.css: {}
@@ -14,6 +16,9 @@ global-scripts:
   version: 1.x
   js:
     bundle/palm.js: {attributes: {id: 'echo-behavior-js'}}
+  # palm.js uses the global jQuery (webpack external); since Drupal 11.5 a missing dependency breaks the script.
+  dependencies:
+    - core/jquery
 # Design tokens (CSS custom properties) used by the components in components/.
 # blaetter-tokens.css (copy of blaetter-design) must come before tokens.css.
 tokens:

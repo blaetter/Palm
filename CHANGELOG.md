@@ -6,6 +6,9 @@ Sections per version: Features, Security, Bugs, Removed, Maintenance (omit empty
 
 ## Unreleased
 
+### Maintenance
+- Ready for Drupal 11.5: the theme script declares its dependency on jQuery, which 11.5 requires, and the stylesheets of the cascade layers no longer use the weights that 11.5 ignores. Without this, the theme script fails on 11.5 (search flyout, cookie banner). `css/drupal-layer.css` rebuilt. Nothing changes for visitors.
+
 ## 2026-12-10
 
 ### Features

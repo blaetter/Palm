@@ -984,11 +984,6 @@ small .admin-link:after {
 .nodeshop_content_block {
   margin-bottom: 2em;
 }
-.nodeshop-chart {
-  width: 50%;
-  float: left;
-  min-width: 400px;
-}
 #paypal-button.active {
     min-height: 2.5em;
     min-width: 8em;
@@ -999,7 +994,7 @@ small .admin-link:after {
 }
 /* modules/contrib/captcha/css/captcha.css */
 .captcha__description {
-  margin-bottom: .75em;
+  margin-bottom: 0.75em;
 }
 /* themes/contrib/stable/css/core/assets/vendor/normalize-css/normalize.css */
 /*! normalize.css v3.0.3 | MIT License | github.com/necolas/normalize.css */
