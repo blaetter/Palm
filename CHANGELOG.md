@@ -6,6 +6,9 @@ Sections per version: Features, Security, Bugs, Removed, Maintenance (omit empty
 
 ## Unreleased
 
+### Bugs
+- Front page: status messages take the full width instead of starting 200px further right, and the opened search no longer cuts off the part of the logo that reaches below the header.
+
 ## 2026-12-17
 
 ### Maintenance
