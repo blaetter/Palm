@@ -1,5 +1,5 @@
 /**
- * Footnotes in the text of an article, document or Eurozine text (library palm/footnotes, palm_preprocess_node()).
+ * Footnotes in the texts of the types in PALM_READING_TYPES (library palm/footnotes, palm_preprocess_node()).
  *
  * The editor keeps the markup of Word: the number in the text is <a href="#_ftn1" name="_ftnref1">, the footnote
  * below the text starts with <a href="#_ftnref1" name="_ftn1">. Both are targets of each other.

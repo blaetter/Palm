@@ -22,6 +22,11 @@ const PALM_PROMO_BACKGROUND = '#e51736';
 const PALM_PROMO_TEXT_COLOR = '#ffffff';
 
 /**
+ * Node types with long texts to read: they get the reading progress and the styles of footnotes.
+ */
+const PALM_READING_TYPES = ['story', 'document', 'eurozine', 'aktuell'];
+
+/**
  * Colours of blaetter-design offered as swatches in the settings of the promo banner.
  *
  * Read from the copy of the tokens (css/blaetter-tokens.css), so they follow blaetter-design.
@@ -1049,22 +1054,22 @@ function palm_preprocess_node(&$variables)
     }
 
     // Reading progress below the fixed header (js/reading-progress.js), for
-    // articles the user may read in full. Closed ones only show a short teaser;
+    // texts the user may read in full. Closed ones only show a short teaser;
     // NodeShop marks them with nodeshop-closed in its preprocess, which runs
     // before the theme's.
     if ('full' == $view_mode
         && isset($node)
-        && 'story' == $node->getType()
+        && in_array($node->getType(), PALM_READING_TYPES, true)
         && !in_array('nodeshop-closed', $variables['attributes']['class'] ?? [], true)
     ) {
         $variables['attributes']['data-reading-progress'] = '';
         $variables['#attached']['library'][] = 'palm/reading-progress';
     }
 
-    // Footnotes (css/footnotes.css), for the types whose texts have them.
+    // Footnotes (css/footnotes.css).
     if ('full' == $view_mode
         && isset($node)
-        && in_array($node->getType(), ['story', 'document', 'eurozine'], true)
+        && in_array($node->getType(), PALM_READING_TYPES, true)
     ) {
         $variables['#attached']['library'][] = 'palm/footnotes';
     }

@@ -28,7 +28,7 @@ tokens:
       css/blaetter-tokens.css: {}
       css/tokens.css: {}
 # Reading progress of an article in the bar below the fixed header (js/reading-progress.js), attached in
-# palm_preprocess_node() to articles the user may read in full.
+# palm_preprocess_node() to texts the user may read in full.
 reading-progress:
   version: 1.x
   js:

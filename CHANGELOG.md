@@ -8,9 +8,11 @@ Sections per version: Features, Security, Bugs, Removed, Maintenance (omit empty
 
 ### Features
 - Footnotes: the footnote a reader jumped to is marked in yellow for a moment, on the way back its number in the text.
+- Reading progress: documents, Eurozine texts and "Außer der Reihe" have the red bar as well, not only the articles of an issue.
 
 ### Bugs
 - Footnotes: the links to a footnote and back to the text no longer end under the fixed header.
+- Reading progress: the red bar is full at the end of the text, footnotes no longer count. In short texts it starts at 0 % instead of jumping to 20 to 40 % with the first scrolling.
 - Front page: status messages take the full width instead of starting 200px further right, and the opened search no longer cuts off the part of the logo that reaches below the header.
 
 ## 2026-12-17
