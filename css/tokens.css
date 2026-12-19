@@ -19,6 +19,7 @@
   --palm-color-action-hover: var(--palm-color-blue-light);
   --palm-color-danger: var(--palm-color-red);
   --palm-color-danger-hover: var(--palm-color-red-dark);
+  --palm-color-marker: var(--blaetter-color-marker);
 
   /* Typography */
   --palm-font-sans: droid-sans, Arial, sans-serif;

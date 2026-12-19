@@ -1061,6 +1061,14 @@ function palm_preprocess_node(&$variables)
         $variables['#attached']['library'][] = 'palm/reading-progress';
     }
 
+    // Footnotes (css/footnotes.css), for the types whose texts have them.
+    if ('full' == $view_mode
+        && isset($node)
+        && in_array($node->getType(), ['story', 'document', 'eurozine'], true)
+    ) {
+        $variables['#attached']['library'][] = 'palm/footnotes';
+    }
+
     // add social block for all full node views
     if ('full' == $view_mode && isset($node)) {
         $node_url = $node->toUrl()->setAbsolute()->toString();

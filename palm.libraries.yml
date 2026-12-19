@@ -36,6 +36,15 @@ reading-progress:
   dependencies:
     - core/drupal
     - core/once
+# Footnotes in the text (css/footnotes.css): target below the fixed header, marks the footnote jumped to. Attached in
+# palm_preprocess_node() to the types with footnotes.
+footnotes:
+  version: 1.x
+  css:
+    component:
+      css/footnotes.css: {}
+  dependencies:
+    - palm/tokens
 # Search with Search API and facets, attached on /suche.
 blaetter-search:
   version: 1.x
