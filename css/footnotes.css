@@ -8,6 +8,9 @@
  *
  * The target stops below the fixed header (61 to 65px high) and, for editors, below the toolbar. The footnote that
  * was jumped to is marked as a whole, on the way back only its number in the text. The mark fades out after a moment.
+ *
+ * With JavaScript (js/footnotes.js) the page opens below the line of the number and shows the footnote
+ * (.palm-footnote) instead of jumping.
  */
 @layer components {
   a[name^="_ftn"],
@@ -27,6 +30,96 @@
       /* stays visible in forced colours, which drop background and shadow */
       outline: 2px solid transparent;
       outline-offset: var(--palm-space-2xs);
+    }
+  }
+
+  .palm-footnote-number {
+    position: relative;
+  }
+
+  /* larger area for fingers, without moving the line */
+  .palm-footnote-number::after {
+    content: "";
+    position: absolute;
+    inset: calc(-1 * var(--palm-space-xs));
+  }
+
+  .palm-footnote-number[aria-expanded="true"] {
+    background-color: var(--palm-color-marker);
+  }
+
+  /* A gap in the page, the footnote lies one level below: darker than the page, with shadows of its edges
+     and of the strip, which has the colour of the marked number. A float, see js/footnotes.js, which sets width, margins
+     and height. */
+  .palm-footnote {
+    position: relative;
+    float: left;
+    overflow: hidden;
+    box-sizing: border-box;
+    height: 0;
+    border-left: var(--palm-space-2xs) solid var(--palm-color-marker);
+    background: var(--palm-color-grey-dark);
+    color: var(--palm-color-text);
+    font-size: 1rem;
+    font-weight: 400;
+    font-style: normal;
+    line-height: 1.6;
+    text-align: left;
+    text-indent: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .palm-footnote::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    box-shadow:
+      inset 0 9px 9px -8px color-mix(in srgb, var(--palm-color-black) 42%, transparent),
+      inset 0 -8px 8px -8px color-mix(in srgb, var(--palm-color-black) 28%, transparent),
+      inset 8px 0 8px -8px color-mix(in srgb, var(--palm-color-black) 28%, transparent);
+    pointer-events: none;
+  }
+
+  /* Also the right edge; on phones the gap reaches to the edge of the window and has none. */
+  @media (min-width: 45.001rem) {
+    .palm-footnote::after {
+      box-shadow:
+        inset 0 9px 9px -8px color-mix(in srgb, var(--palm-color-black) 42%, transparent),
+        inset 0 -8px 8px -8px color-mix(in srgb, var(--palm-color-black) 28%, transparent),
+        inset 8px 0 8px -8px color-mix(in srgb, var(--palm-color-black) 28%, transparent),
+        inset -8px 0 8px -8px color-mix(in srgb, var(--palm-color-black) 28%, transparent);
+    }
+  }
+
+  /* Stands still while the gap opens. The strip is part of the margin, so the footnote is in line with the text. */
+  .palm-footnote__content {
+    position: absolute;
+    top: 0;
+    left: calc(-1 * var(--palm-space-2xs));
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--palm-space-xs);
+    box-sizing: border-box;
+    padding-block: var(--palm-space-s);
+  }
+
+  .palm-footnote--beside .palm-footnote__content {
+    left: var(--palm-space-s);
+  }
+
+  /* The script keeps the position while the text moves, the browser must not correct it as well. */
+  .palm-footnote-moving {
+    overflow-anchor: none;
+  }
+
+  .palm-footnote__paragraph {
+    display: block;
+  }
+
+  @media print {
+    .palm-footnote {
+      display: none;
     }
   }
 

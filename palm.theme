@@ -1083,6 +1083,7 @@ function palm_preprocess_node(&$variables)
         && isset($node)
         && in_array($node->getType(), PALM_READING_TYPES, true)
     ) {
+        $variables['attributes']['class'][] = 'palm-has-footnotes';
         $variables['#attached']['library'][] = 'palm/footnotes';
     }
 

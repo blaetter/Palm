@@ -44,14 +44,19 @@ reading-column:
       css/reading-column.css: {}
   dependencies:
     - palm/tokens
-# Footnotes in the text (css/footnotes.css): target below the fixed header, marks the footnote jumped to. Attached in
-# palm_preprocess_node() to the types with footnotes.
+# Footnotes in the text (css/footnotes.css): shown below the line of their number (js/footnotes.js), target below the
+# fixed header, marks the footnote jumped to. Attached in palm_preprocess_node() to the types with footnotes.
 footnotes:
   version: 1.x
   css:
     component:
       css/footnotes.css: {}
+  js:
+    js/footnotes.js: {}
   dependencies:
+    - core/drupal
+    - core/drupal.announce
+    - core/once
     - palm/tokens
 # Search with Search API and facets, attached on /suche.
 blaetter-search:
