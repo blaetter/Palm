@@ -1,0 +1,26 @@
+/**
+ * Column of texts to read (library palm/reading-column, palm_preprocess_page()): the types of PALM_READING_TYPES and
+ * PALM_READING_COLUMN_TYPES get .content-wrapper--reading on <main>.
+ *
+ * From the breakpoint "wide" on, the legacy grid gives the column 796px in the middle (about 83 characters per line).
+ * Below it the column filled the window and the lines got longer in smaller windows. Here 796px are the maximum at
+ * every width: a smaller window first takes the margins, the text gets narrower only when they are used up.
+ */
+@layer components {
+  @media screen and (max-width: 88.749rem) {
+    .content-wrapper--reading > .grid > .six-tenths {
+      width: 100%;
+      /* 796px and the gutter of the grid, its padding on the left */
+      max-width: calc(49.75rem + var(--palm-space-l));
+      margin-inline: auto;
+    }
+  }
+
+  /* The box of the issue floats in the text. Like on wide screens it reaches into the margin, by up to half of its
+     width, but not further than the content of the page (40px from the edge of the window). */
+  @media screen and (min-width: 45.001rem) and (max-width: 88.749rem) {
+    .content-wrapper--reading article.node-type--story:not(.nodeshop-closed) .teaser--aktuelle-ausgabe {
+      margin-left: calc(-1 * clamp(0px, (100vw - 49.75rem) / 2 - var(--palm-space-3xl), 200px));
+    }
+  }
+}

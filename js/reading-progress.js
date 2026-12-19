@@ -16,11 +16,12 @@
   'use strict';
 
   /**
-   * The first footnote below the text (Word markup), null without footnotes. Old texts have no div around it.
+   * The first footnote below the text (markup of Word or LibreOffice), null without footnotes. Old texts have no div
+   * around it.
    */
   function firstFootnote(text) {
-    var anchor = text.querySelector('a[name="_ftn1"]');
-    return text.querySelector('#ftn1') || (anchor && anchor.closest('p'));
+    var anchor = text.querySelector('a[name="_ftn1"], a[name="sdfootnote1sym"]');
+    return text.querySelector('#ftn1, #sdfootnote1') || (anchor && anchor.closest('p'));
   }
 
   Drupal.behaviors.palmReadingProgress = {

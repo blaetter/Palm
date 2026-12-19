@@ -1,21 +1,26 @@
 /**
  * Footnotes in the texts of the types in PALM_READING_TYPES (library palm/footnotes, palm_preprocess_node()).
  *
- * The editor keeps the markup of Word: the number in the text is <a href="#_ftn1" name="_ftnref1">, the footnote
- * below the text starts with <a href="#_ftnref1" name="_ftn1">. Both are targets of each other.
+ * The editor keeps the markup of the word processor. The number in the text and the one at the start of the footnote
+ * below the text are links and targets of each other, by their names:
+ * - Word: _ftnref1 in the text, _ftn1 at the footnote
+ * - LibreOffice: sdfootnote1anc in the text, sdfootnote1sym at the footnote
  *
  * The target stops below the fixed header (61 to 65px high) and, for editors, below the toolbar. The footnote that
  * was jumped to is marked as a whole, on the way back only its number in the text. The mark fades out after a moment.
  */
 @layer components {
-  a[name^="_ftn"] {
+  a[name^="_ftn"],
+  a[name^="sdfootnote"] {
     scroll-margin-top: calc(var(--drupal-displace-offset-top, 0px) + 6rem);
   }
 
   @media screen {
     /* The paragraph, not its div: old texts have footnotes without div or with nested ones. */
     p:has(a[name^="_ftn"]:not([name^="_ftnref"]):target),
-    a[name^="_ftnref"]:target {
+    p:has(a[name^="sdfootnote"][name$="sym"]:target),
+    a[name^="_ftnref"]:target,
+    a[name^="sdfootnote"][name$="anc"]:target {
       /* the shadow makes the mark wider than the text without moving it */
       box-shadow: 0 0 0 var(--palm-space-2xs) transparent;
       animation: palm-footnote-mark 3s ease-out;

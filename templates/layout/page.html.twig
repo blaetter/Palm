@@ -48,7 +48,7 @@
     } %}
     {{ page.flyout }}
 
-    <main class="content-wrapper-three-columns" id="main">
+    <main class="content-wrapper-three-columns{{ reading_column ? ' content-wrapper--reading' }}" id="main">
         <a id="main-content" tabindex="-1"></a>
 
         {% if page.messages %}

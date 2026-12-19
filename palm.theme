@@ -24,7 +24,12 @@ const PALM_PROMO_TEXT_COLOR = '#ffffff';
 /**
  * Node types with long texts to read: they get the reading progress and the styles of footnotes.
  */
-const PALM_READING_TYPES = ['story', 'document', 'eurozine', 'aktuell'];
+const PALM_READING_TYPES = ['story', 'document', 'eurozine', 'aktuell', 'blog'];
+
+/**
+ * Further node types with running text: like the reading types they get the narrow column (css/reading-column.css).
+ */
+const PALM_READING_COLUMN_TYPES = ['page', 'zurueckgeblaettert'];
 
 /**
  * Colours of blaetter-design offered as swatches in the settings of the promo banner.
@@ -687,6 +692,13 @@ function palm_preprocess_page(&$variables) {
       $variables['page']['hero']['#sorted'] = false;
     }
     if (($node = \Drupal::request()->attributes->get('node')) && $node instanceof Node) {
+        // Narrow column for texts to read (css/reading-column.css).
+        if ('entity.node.canonical' === $route_name
+            && in_array($node->getType(), [...PALM_READING_TYPES, ...PALM_READING_COLUMN_TYPES], true)
+        ) {
+            $variables['reading_column'] = true;
+            $variables['#attached']['library'][] = 'palm/reading-column';
+        }
         if ('story' == $node->getType()) {
             $issue = _palm_get_issue($node);
             $edition = '';

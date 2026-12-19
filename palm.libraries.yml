@@ -36,6 +36,14 @@ reading-progress:
   dependencies:
     - core/drupal
     - core/once
+# Column of texts to read, at most 796px wide (css/reading-column.css), attached in palm_preprocess_page().
+reading-column:
+  version: 1.x
+  css:
+    component:
+      css/reading-column.css: {}
+  dependencies:
+    - palm/tokens
 # Footnotes in the text (css/footnotes.css): target below the fixed header, marks the footnote jumped to. Attached in
 # palm_preprocess_node() to the types with footnotes.
 footnotes:
