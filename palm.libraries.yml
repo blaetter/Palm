@@ -58,6 +58,14 @@ footnotes:
     - core/drupal.announce
     - core/once
     - palm/tokens
+# Next article of the issue below an article (css/next-article.css), attached in palm_preprocess_blaetter_next_article().
+next-article:
+  version: 1.x
+  css:
+    component:
+      css/next-article.css: {}
+  dependencies:
+    - palm/tokens
 # Search with Search API and facets, attached on /suche.
 blaetter-search:
   version: 1.x

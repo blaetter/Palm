@@ -11,6 +11,23 @@
  *   place and size as the legacy background images.
  */
 @layer components {
+  /* Height of the bar, for what stands at the bottom of the window above it (css/next-article.css). */
+  :root:has(.block--promo) {
+    --palm-promo-height: 120px;
+  }
+
+  @media (max-width: 45rem) {
+    :root:has(.block--promo) {
+      --palm-promo-height: 100px;
+    }
+  }
+
+  @media (max-width: 35rem) {
+    :root:has(.block--promo) {
+      --palm-promo-height: 130px;
+    }
+  }
+
   .block--promo .promo--background-wrapper {
     background-image: none;
   }

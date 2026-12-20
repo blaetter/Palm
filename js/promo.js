@@ -29,7 +29,8 @@
     if (saved && saved.day === today() && /^[0-9a-f]+$/.test(saved.key)) {
       var style = document.createElement('style');
       // Only for the behaviour "day" of the theme settings; with "page" the banner shows on every page.
-      style.textContent = '.block--promo[data-promo-close="day"][data-promo-key="' + saved.key + '"]{display:none}';
+      var closed = '.block--promo[data-promo-close="day"][data-promo-key="' + saved.key + '"]';
+      style.textContent = closed + '{display:none}:root:has(' + closed + '){--palm-promo-height:0px}';
       document.head.appendChild(style);
     }
   }

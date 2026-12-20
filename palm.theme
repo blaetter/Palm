@@ -271,6 +271,13 @@ function palm_preprocess_block(&$variables) {
 }
 
 /**
+ * Implements hook_preprocess_HOOK() for blaetter_next_article of blaetter_formatters.
+ */
+function palm_preprocess_blaetter_next_article(array &$variables): void {
+    $variables['#attached']['library'][] = 'palm/next-article';
+}
+
+/**
  * Implements hook_preprocess_HOOK().
  */
 function palm_preprocess_breadcrumb(&$variables) {

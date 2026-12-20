@@ -16,8 +16,8 @@
  *   above, so every region with a visible trigger gets a row of its own
  *   above its content.
  *
- * Unlayered like the CSS of the contextual module itself (see README, CSS
- * architecture), attached via libraries-extend; the selectors are more
+ * Unlayered like the CSS of the contextual module itself (see docs/css.md,
+ * cascade layers), attached via libraries-extend; the selectors are more
  * specific than core's.
  */
 .contextual-region > .contextual {

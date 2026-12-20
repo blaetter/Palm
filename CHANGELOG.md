@@ -7,9 +7,10 @@ Sections per version: Features, Security, Bugs, Removed, Maintenance (omit empty
 ## Unreleased
 
 ### Features
-- Footnotes open in the text: the page slides apart below the line of the number and shows the footnote underneath, instead of jumping to the end of the text. A click into the text or Escape closes it. Without JavaScript the number jumps as before.
+- Next article of the issue below an article, in a box that unfolds while scrolling. Needs the new block of blaetter_formatters in the block layout.
+- Footnotes open in the text: the page slides apart below the line of the number, instead of jumping to the end of the text. A click into the text or Escape closes it.
 - Footnotes: the footnote a reader jumped to is marked in yellow for a moment, on the way back its number in the text.
-- Texts to read (articles, documents, Eurozine, blog, "Außer der Reihe", "Zurückgeblättert", pages): the column is at most 796px wide and centred at every window width. Below 1420px, e.g. on an iPad in landscape, the lines used to get longer instead of shorter.
+- Texts to read (articles, documents, Eurozine, blog, "Außer der Reihe", "Zurückgeblättert", pages): the column is at most 796px wide and centred at every window width, so lines no longer get longer in smaller windows, e.g. on an iPad.
 - Reading progress: documents, Eurozine texts, the blog and "Außer der Reihe" have the red bar as well, not only the articles of an issue.
 
 ### Bugs
