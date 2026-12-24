@@ -1,0 +1,15 @@
+{#
+/**
+ * @file
+ * Theme override for the search field of the header (module blaetter_search).
+ *
+ * Like block--search-form-block.html.twig, the search block of core that it
+ * replaces: without a wrapper. The form is altered in palm_form_alter().
+ *
+ * @see template_preprocess_block()
+ */
+#}
+  {% if label %}
+    <h6{{ title_attributes.addClass('aural') }}>{{ label }}</h6>
+  {% endif %}
+  {{ content }}

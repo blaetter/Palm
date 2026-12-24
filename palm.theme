@@ -903,6 +903,12 @@ function palm_link_accessible(string $link, array &$variables): bool
 function palm_preprocess_region (&$variables) {
     if ('navigation' == $variables['region']) {
         palm_add_login_destination($variables);
+        // The link works without JavaScript: the core search, or the search of
+        // blaetter_search once the core search is uninstalled.
+        $module_handler = \Drupal::moduleHandler();
+        $variables['search_url'] = !$module_handler->moduleExists('search') && $module_handler->moduleExists('blaetter_search')
+            ? \Drupal\Core\Url::fromRoute('view.blaetter_search.page_1')->toString()
+            : '/search/node';
         // add promo button link and title if exists
         $header_promo_button_link = theme_get_setting('palm_header_promo_button_link');
         if (!empty($header_promo_button_link)) {
@@ -1868,9 +1874,10 @@ function palm_form_alter(&$form, FormStateInterface $form_state, $form_id) {
         $form['keys']['#element_validate'][] = 'palm_blaetter_search_authors_keys';
     }
 
-    // Header search (search block): same classes as palm:search-form.
-    if ('search_block_form' == $form_id) {
-        // The form sends to the search page (core sets the action), so it
+    // Header search (search block of core, or the one of blaetter_search that
+    // replaces it): same classes as palm:search-form.
+    if (in_array($form_id, ['search_block_form', 'blaetter_search_header_form'], TRUE)) {
+        // The form sends to the search page (its module sets the action), so it
         // also works without JavaScript; search-flyout.js (blaetter-theme)
         // finds it by js-search-form.
         $form['#attributes']['class'][] = 'js-search-form';
